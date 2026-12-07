@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gönül Frekansı | Zikir, Beyin Dalgaları ve İçsel Huzurun Bilimi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            stoneBg: '#181412',
+            stoneSurface: '#231D1A',
+            stoneCard: '#2B231F',
+            terracotta: '#C26D4E',
+            amberLight: '#D8A47F',
+            creamText: '#F5EFEA',
+            mutedText: '#BFAEA4',
+            sageCalm: '#84A98C',
+            windowBlue: '#6E8594'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #181412;
+      color: #F5EFEA;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(110, 133, 148, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(194, 109, 78, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(216, 164, 127, 0.10) 0%, transparent 55%);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+
+    .dot-pulse {
+      animation: pulseDot 2.6s infinite ease-in-out;
+    }
+
+    /* Nefes Küresi Animasyon Geçişleri */
+    .breath-orb {
+      transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out, border-color 1.5s ease;
+    }
+    .breath-orb.inhale {
+      transform: scale(1.28);
+      box-shadow: 0 0 42px rgba(216, 164, 127, 0.55);
+      border-color: #F5EFEA;
+    }
+    .breath-orb.hold {
+      transform: scale(1.28);
+      box-shadow: 0 0 36px rgba(194, 109, 78, 0.5);
+    }
+    .breath-orb.exhale {
+      transform: scale(0.94);
+      box-shadow: 0 0 18px rgba(110, 133, 148, 0.35);
+      border-color: #84A98C;
+    }
+
+    /* Detay Panel Açılış Animasyonu */
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detail-animate {
+      animation: slideFade 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/40 selection:text-creamText">
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header class="sticky top-0 z-50 bg-stoneBg/85 backdrop-blur-md border-b border-amberLight/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-wider text-amberLight text-sm sm:text-base">
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta shadow-[0_0_12px_#C26D4E] dot-pulse"></span>
+        <span>GÖNÜL FREKANSI</span>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-mutedText">
+        <a href="#simulator" class="hover:text-amberLight transition-colors">Dalga Simülatörü</a>
+        <a href="#bulgular" class="hover:text-amberLight transition-colors">Bilimsel Veriler</a>
+        <a href="#hikaye" class="hover:text-amberLight transition-colors">Lise &amp; İtminan</a>
+        <a href="#pratik" class="px-3.5 py-1.5 rounded-full bg-terracotta/20 border border-terracotta/45 text-amberLight hover:bg-terracotta/30 transition-all">
+          1 Dk Mola
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- 1. HERO & AYET BÖLÜMÜ -->
+    <section class="pt-12 pb-10 sm:pt-16 sm:pb-12 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta/15 border border-terracotta/40 text-amberLight text-xs font-semibold uppercase tracking-wider mb-6">
+        <span>Zikir • Beyin Dalgaları • İçsel Huzurun Bilimi</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold leading-tight text-creamText mb-5">
+        Kalbin Sükûneti ve <span class="text-amberLight italic">Zihnin Frekansı</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-mutedText text-sm sm:text-base leading-relaxed mb-8">
+        Sınav temposu, ekran kalabalığı ve bitmeyen bildirimler arasında zihnin dağıldığında;
+        insanı biyolojik ve ruhsal olarak kendi doğal dengesine döndüren hakikatle tanış.
+      </p>
+
+      <!-- Ayet Vurgu Kutusu -->
+      <div class="max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-stoneCard/95 to-stoneBg/95 border border-amberLight/20 border-l-4 border-l-terracotta shadow-2xl">
+        <p class="font-serif text-xl sm:text-3xl text-creamText leading-snug mb-3">
+          “Bilesiniz ki, kalpler ancak Allah’ı anmakla huzur bulur.”
+        </p>
+        <div class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-amberLight">
+          Ra’d Suresi • 28. Ayet
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CANLI BEYİN DALGASI & STRES SİMÜLATÖRÜ -->
+    <section id="simulator" class="bg-stoneSurface border border-amberLight/20 rounded-3xl p-5 sm:p-8 my-8 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-creamText">
+            Canlı Beyin Dalgası &amp; Stres Simülatörü
+          </h2>
+          <p class="text-xs sm:text-sm text-mutedText mt-1">
+            İki zihin hali arasındaki farkı gözlemlemek için modlar arasında geçiş yap:
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button id="btnBeta" type="button" onclick="setBrainMode('beta')"
+            class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 border cursor-pointer bg-gradient-to-r from-[#8F3E29] to-[#B5543A] border-[#E07A5F] text-white shadow-[0_8px_22px_rgba(181,84,58,0.35)]">
+            <span>⚡</span>
+            <span>Sınav &amp; Bildirim Kaosu (Beta)</span>
+          </button>
+
+          <button id="btnAlfa" type="button" onclick="setBrainMode('alfa')"
+            class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 border cursor-pointer bg-stoneCard border-amberLight/20 text-creamText hover:border-amberLight">
+            <span>🕊️</span>
+            <span>Zikir &amp; İtminan Hali (Alfa 8–12 Hz)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Canvas Dalga Ekranı -->
+      <div class="relative w-full h-48 sm:h-56 rounded-2xl bg-[#120E0D] border border-amberLight/15 overflow-hidden mb-6">
+        <canvas id="waveCanvas" class="w-full h-full block"></canvas>
+        <div id="waveTag" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stoneBg/90 border border-amberLight/25 text-xs font-semibold text-[#E07A5F]">
+          Aktif Frekans: 22 Hz (Yüksek Beta / Stres)
+        </div>
+      </div>
+
+      <!-- Dinamik Metrik Kartları -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-stoneCard border border-amberLight/15 rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-mutedText mb-1">Baskın Beyin Dalgası</div>
+          <div id="metricWave" class="text-lg font-bold text-amberLight mb-1">Beta (14–30 Hz)</div>
+          <div id="metricWaveNote" class="text-xs text-mutedText">Hızlı, dağınık ve aşırı uyarılmış zihin</div>
+        </div>
+
+        <div class="bg-stoneCard border border-amberLight/15 rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-mutedText mb-1">Otonom Sinir Sistemi</div>
+          <div id="metricNervous" class="text-lg font-bold text-amberLight mb-1">Sempatik (Alarm)</div>
+          <div id="metricNervousNote" class="text-xs text-mutedText">Tetikte bekleme ve zihinsel yorgunluk</div>
+        </div>
+
+        <div class="bg-stoneCard border border-amberLight/15 rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-mutedText mb-1">Kortizol (Stres Hormonu)</div>
+          <div id="metricCortisol" class="text-lg font-bold text-amberLight mb-1">Yüksek Eğilim</div>
+          <div id="metricCortisolNote" class="text-xs text-mutedText">Kaygı ve gerginlik tepkisi artar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BİLİMSEL & MANEVİ 3 KART (Açılır-Kapanır Detay Panelli) -->
+    <section id="bulgular" class="py-10">
+      <div class="text-center mb-8">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-creamText mb-2">
+          Bilim ve Maneviyatın Kesiştiği 3 Kanıt
+        </h2>
+        <p class="text-sm sm:text-base text-mutedText max-w-xl mx-auto">
+          Kalbin sükûnete kavuşmasının bilimsel arka planını ve insan bedenindeki karşılığını incele.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Kart 1: EEG Alfa -->
+        <article class="bg-stoneSurface border border-amberLight/20 rounded-2xl p-6 flex flex-col justify-between hover:border-terracotta transition-all">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-terracotta/15 border border-terracotta/35 flex items-center justify-center text-2xl mb-4">
+              🧠
+            </div>
+            <h3 class="font-serif text-xl font-bold text-amberLight mb-2.5">
+              Beyin Dalgaları (Alfa: 8–12 Hz)
+            </h3>
+            <p class="text-sm text-mutedText leading-relaxed mb-5">
+              EEG ölçümleri, Allah’ı anma ve Kur’an dinleme anında beyinde gevşeme ve derin huzurla ilişkili olan
+              <strong class="text-creamText">“Alfa dalgalarının” (8–12 Hz)</strong> belirgin şekilde yükseldiğini kanıtlıyor.
+            </p>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDetail('detail1', this)"
+              class="px-4 py-2.5 rounded-xl bg-stoneCard border border-amberLight/25 text-xs font-semibold text-creamText hover:border-amberLight transition-all cursor-pointer">
+              Detaylı İncele ↓
+            </button>
+            <div id="detail1" class="hidden mt-3 p-3.5 rounded-xl bg-stoneBg/85 border-l-3 border-l-amberLight text-xs text-creamText leading-relaxed detail-animate">
+              <strong class="text-amberLight block mb-1">Neden Önemli?</strong>
+              Ders çalışırken veya sınav öncesinde beynimiz yoğun Beta dalgaları üretir. Alfa ritmi ise zihnin uykuya geçmeden sakinleştiği, berraklaştığı ve odaklanma kalitesinin arttığı özel bir frekans aralığıdır.
+            </div>
+          </div>
+        </article>
+
+        <!-- Kart 2: Otonom Sinir Sistemi & İtminan -->
+        <article class="bg-stoneSurface border border-amberLight/20 rounded-2xl p-6 flex flex-col justify-between hover:border-terracotta transition-all">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-terracotta/15 border border-terracotta/35 flex items-center justify-center text-2xl mb-4">
+              🤍
+            </div>
+            <h3 class="font-serif text-xl font-bold text-amberLight mb-2.5">
+              Otonom Sinir Sistemi &amp; İtminan
+            </h3>
+            <p class="text-sm text-mutedText leading-relaxed mb-5">
+              Bu manevi yöneliş, otonom sinir sistemini stres modundan çıkarıp bedene biyolojik bir sükûnet ve denge
+              (<strong class="text-creamText">itminan</strong>) kazandırır.
+            </p>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDetail('detail2', this)"
+              class="px-4 py-2.5 rounded-xl bg-stoneCard border border-amberLight/25 text-xs font-semibold text-creamText hover:border-amberLight transition-all cursor-pointer">
+              Detaylı İncele ↓
+            </button>
+            <div id="detail2" class="hidden mt-3 p-3.5 rounded-xl bg-stoneBg/85 border-l-3 border-l-amberLight text-xs text-creamText leading-relaxed detail-animate">
+              <strong class="text-amberLight block mb-1">İtminan Nedir?</strong>
+              Kur’an’da kalbin çalkantılardan kurtulup yerine oturması ve tatmin bulması anlamına gelir. Biyolojik düzeyde kalp ritminin düzenlenmesi ve parasempatik sinir sisteminin devreye girmesiyle örtüşür.
+            </div>
+          </div>
+        </article>
+
+        <!-- Kart 3: Kortizol Azalması -->
+        <article class="bg-stoneSurface border border-amberLight/20 rounded-2xl p-6 flex flex-col justify-between hover:border-terracotta transition-all">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-terracotta/15 border border-terracotta/35 flex items-center justify-center text-2xl mb-4">
+              🌿
+            </div>
+            <h3 class="font-serif text-xl font-bold text-amberLight mb-2.5">
+              Kortizol Azalması
+            </h3>
+            <p class="text-sm text-mutedText leading-relaxed mb-5">
+              Kaygıyı tetikleyen stres hormonları (<strong class="text-creamText">kortizol</strong>) azalırken, insan biyolojik olarak güvende olduğunu hissediyor.
+            </p>
+          </div>
+
+          <div>
+            <button type="button" onclick="toggleDetail('detail3', this)"
+              class="px-4 py-2.5 rounded-xl bg-stoneCard border border-amberLight/25 text-xs font-semibold text-creamText hover:border-amberLight transition-all cursor-pointer">
+              Detaylı İncele ↓
+            </button>
+            <div id="detail3" class="hidden mt-3 p-3.5 rounded-xl bg-stoneBg/85 border-l-3 border-l-amberLight text-xs text-creamText leading-relaxed detail-animate">
+              <strong class="text-amberLight block mb-1">Biyolojik Güven Hissi:</strong>
+              Sürekli gelecek kaygısı ve sosyal baskı kortizol seviyesini yukarıda tutar. Zikir ve tefekkür, bedene “tehlike geçti, güvendesin” sinyali göndererek zihinsel yükü hafifletir.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. LİSE ÖĞRENCİLERİ İÇİN: ZİHNİ FABRİKA AYARLARINA DÖNDÜRMEK -->
+    <section id="hikaye" class="bg-gradient-to-br from-stoneSurface to-[#1D1715] border border-amberLight/20 rounded-3xl p-6 sm:p-10 my-8">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-amberLight mb-4">
+        Zihni Fabrika Ayarlarına Döndürmek
+      </h2>
+      <div class="space-y-4 text-sm sm:text-base text-mutedText leading-relaxed">
+        <p>
+          Lise yılları hayatın en hareketli ama zihnen en yorucu dönemlerinden biridir. Bir yanda sınav kaygıları ve gelecek telaşı;
+          diğer yanda sürekli bildirim sesleri, kısa videolar ve bitmek bilmeyen bir “yetişme” hissi... Zihin çoğu zaman aynı anda
+          onlarca sekme açılmış bir bilgisayar gibi ısınır ve yorulur.
+        </p>
+        <p>
+          Tam da bu gürültünün ortasında Ra’d Suresi 28. ayet bize çok net bir çıkış yolu gösterir: İnsan kalbi geçici hazlarla
+          oyalanabilir ama gerçek sükûnete yalnızca asıl kaynağına yöneldiğinde ulaşır. Bilimsel ölçümlerin gösterdiği Alfa dalgası
+          artışı ve kortizol düşüşü, yaratılışımızdaki bu hakikatin bedenimizdeki yansımasıdır.
+        </p>
+      </div>
+
+      <div class="mt-6 p-5 rounded-2xl bg-terracotta/15 border border-terracotta/40 text-center font-bold text-creamText text-sm sm:text-base tracking-wide">
+        ✨ İNSAN BEYNİ VE KALBİ, ANCAK YARATICI’YA BAĞLANDIĞINDA FABRİKA AYARLARINA DÖNER!
+      </div>
+    </section>
+
+    <!-- 5. İNTERAKTİF 60 SANİYELİK SÜKÛNET & TEFEKKÜR ARAÇLARI -->
+    <section id="pratik" class="py-10">
+      <div class="text-center mb-8">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-creamText mb-2">
+          Şimdi 1 Dakika Deneyimle
+        </h2>
+        <p class="text-sm sm:text-base text-mutedText">
+          Telefonu bir anlığına sessize al ve kendi iç frekansını dengele.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Sol Araç: 60 Saniyelik Sükûnet & Nefes Sayacı -->
+        <div class="bg-stoneSurface border border-amberLight/20 rounded-3xl p-6 sm:p-8 text-center flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-amberLight mb-2">
+              60 Saniyelik Sükûnet &amp; Nefes Sayacı
+            </h3>
+            <p class="text-xs sm:text-sm text-mutedText mb-6">
+              Ritimli nefes ve tefekkür ile Alfa dalgalarını destekle.
+            </p>
+          </div>
+
+          <div class="relative w-44 h-44 mx-auto my-4 flex items-center justify-center">
+            <div id="breathOrb"
+              class="breath-orb w-32 h-32 rounded-full bg-gradient-to-br from-amberLight/35 to-terracotta/25 border-2 border-amberLight flex flex-col items-center justify-center shadow-[0_0_25px_rgba(194,109,78,0.25)]">
+              <span id="timerDisplay" class="text-3xl font-bold text-creamText">60</span>
+              <span id="breathPhase" class="text-[11px] font-semibold text-amberLight mt-1">Hazır</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <button id="startBreathBtn" type="button" onclick="toggleBreathing()"
+              class="px-5 py-3 rounded-xl bg-terracotta hover:bg-[#A9593C] text-white text-sm font-semibold transition-all cursor-pointer shadow-lg">
+              ▶ Başlat
+            </button>
+            <button type="button" onclick="resetBreathing()"
+              class="px-4 py-3 rounded-xl bg-stoneCard border border-amberLight/20 hover:border-amberLight text-creamText text-sm font-semibold transition-all cursor-pointer">
+              ↺ Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <!-- Sağ Araç: Dokunmatik Tefekkür & Zikir Sayacı -->
+        <div class="bg-stoneSurface border border-amberLight/20 rounded-3xl p-6 sm:p-8 text-center flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-amberLight mb-2">
+              Tefekkür &amp; Zikir Sayacı
+            </h3>
+            <p class="text-xs sm:text-sm text-mutedText mb-5">
+              Daireye dokunarak sakinleşme pratiğini uygula.
+            </p>
+
+            <div class="bg-stoneCard border border-amberLight/15 rounded-2xl p-4 mb-5">
+              <strong id="dhikrText" class="block text-creamText text-sm sm:text-base mb-1">
+                Sübhânallâh • Elhamdülillâh • Allâhu Ekber
+              </strong>
+              <span id="dhikrSub" class="text-xs text-mutedText">
+                Her dokunuşta zihnindeki bir gürültüyü geride bırak.
+              </span>
+            </div>
+          </div>
+
+          <button type="button" onclick="incrementDhikr()"
+            class="w-32 h-32 mx-auto rounded-full border-2 border-amberLight bg-gradient-to-b from-[#352B26] to-[#1C1715] text-creamText flex flex-col items-center justify-center shadow-xl active:scale-95 transition-transform cursor-pointer select-none">
+            <span id="dhikrCount" class="text-3xl font-bold">0</span>
+            <small class="text-[11px] font-semibold text-amberLight tracking-widest mt-1">DOKUN</small>
+          </button>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <button type="button" onclick="switchDhikrPhrase()"
+              class="px-4 py-3 rounded-xl bg-stoneCard border border-amberLight/20 hover:border-amberLight text-creamText text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+              🔄 İfadeyi Değiştir
+            </button>
+            <button t
