@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gönül Frekansı | Zikir, Beyin Dalgaları ve İçsel Huzurun Bilimi</title>
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    /* Renk Paleti ve Temel Değişkenler */
     :root {
       --bg-dark: #181412;
       --bg-surface: #231D1A;
@@ -55,7 +52,6 @@
       padding: 0 18px;
     }
 
-    /* Üst Sabit Gezinme Çubuğu */
     header {
       padding: 14px 0;
       border-bottom: 1px solid var(--border-subtle);
@@ -112,7 +108,6 @@
       color: var(--amber);
     }
 
-    /* Hero Bölümü */
     .hero {
       padding: 44px 0 32px;
       text-align: center;
@@ -175,7 +170,6 @@
       font-weight: 600;
     }
 
-    /* Canlı Dalga Simülatörü */
     .simulator-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -246,7 +240,6 @@
       box-shadow: 0 6px 20px rgba(82, 121, 111, 0.4);
     }
 
-    /* Kesintisiz Çift SVG Dalga Sahnesi */
     .wave-stage {
       position: relative;
       width: 100%;
@@ -322,7 +315,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Metrik Kutuları */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -356,7 +348,6 @@
       color: var(--text-muted);
     }
 
-    /* Bilimsel & Manevi Kartlar */
     .section-heading {
       text-align: center;
       margin-bottom: 26px;
@@ -438,7 +429,6 @@
       display: block;
     }
 
-    /* Lise Hikayesi Bölümü */
     .story-section {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -471,7 +461,6 @@
       font-size: 0.98rem;
     }
 
-    /* Kaynakça Alt Bilgisi */
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 26px 0 40px;
@@ -499,7 +488,6 @@
 </head>
 <body>
 
-  <!-- Üst Gezinme Çubuğu -->
   <header>
     <div class="container nav-wrap">
       <div class="brand">
@@ -515,7 +503,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero ve Ayet Kutusu -->
     <section class="hero">
       <div class="badge">Zikir • Beyin Dalgaları • İçsel Huzurun Bilimi</div>
       <h1>Kalbin Sükûneti ve <span>Zihnin Frekansı</span></h1>
@@ -529,7 +516,6 @@
       </div>
     </section>
 
-    <!-- Canlı Dalga Simülatörü -->
     <section id="simulator" class="simulator-card">
       <div class="sim-header">
         <div class="sim-title">
@@ -550,7 +536,6 @@
         <div class="wave-grid-bg"></div>
         <div id="waveTag" class="wave-tag">Aktif Frekans: 22 Hz (Yüksek Beta / Stres)</div>
 
-        <!-- Hızlı ve Düzensiz Beta Dalga Katmanı -->
         <div class="wave-layer beta-layer">
           <svg viewBox="0 0 400 140" preserveAspectRatio="none">
             <path stroke="#C26D4E" stroke-width="3.5" fill="none"
@@ -562,7 +547,6 @@
           </svg>
         </div>
 
-        <!-- Sakin ve Dengeli Alfa Dalga Katmanı -->
         <div class="wave-layer alfa-layer">
           <svg viewBox="0 0 400 140" preserveAspectRatio="none">
             <path stroke="#84A98C" stroke-width="3.5" fill="none"
@@ -575,7 +559,6 @@
         </div>
       </div>
 
-      <!-- Göstergeler -->
       <div class="metrics-grid">
         <div class="metric-box">
           <div class="metric-label">Baskın Beyin Dalgası</div>
@@ -595,7 +578,6 @@
       </div>
     </section>
 
-    <!-- 3 Bilimsel & Manevi Kart -->
     <section id="bulgular">
       <div class="section-heading">
         <h2>Bilim ve Maneviyatın Kesiştiği 3 Kanıt</h2>
@@ -658,7 +640,6 @@
       </div>
     </section>
 
-    <!-- Lise Hikayesi Bölümü -->
     <section id="hikaye" class="story-section">
       <h2>Lise Yıllarında Zihni “Fabrika Ayarlarına” Döndürmek</h2>
       <p>
@@ -677,7 +658,6 @@
     </section>
   </main>
 
-  <!-- Kaynakça -->
   <footer>
     <div class="container">
       <strong>Kaynakça ve Bilimsel Dayanaklar:</strong>
@@ -691,57 +671,51 @@
 
   <script>
     (function () {
-      try {
-        // 1. Beta / Alfa Frekans Modu Geçişi
-        var btnBeta = document.getElementById('btnBeta');
-        var btnAlfa = document.getElementById('btnAlfa');
-        var stage = document.getElementById('waveStage');
-        var waveTag = document.getElementById('waveTag');
+      var btnBeta = document.getElementById('btnBeta');
+      var btnAlfa = document.getElementById('btnAlfa');
+      var stage = document.getElementById('waveStage');
+      var waveTag = document.getElementById('waveTag');
 
-        function switchMode(mode) {
-          if (mode === 'beta') {
-            stage.classList.remove('alfa-mode');
-            btnBeta.classList.add('active-beta');
-            btnAlfa.classList.remove('active-alfa');
-            waveTag.textContent = 'Aktif Frekans: 22 Hz (Yüksek Beta / Stres)';
-            waveTag.style.color = '#E07A5F';
-            document.getElementById('metricWave').textContent = 'Beta (14–30 Hz)';
-            document.getElementById('metricWaveNote').textContent = 'Hızlı, dağınık ve aşırı uyarılmış zihin';
-            document.getElementById('metricNervous').textContent = 'Sempatik (Alarm)';
-            document.getElementById('metricNervousNote').textContent = 'Tetikte bekleme ve zihinsel yorgunluk';
-            document.getElementById('metricCortisol').textContent = 'Yüksek Eğilim';
-            document.getElementById('metricCortisolNote').textContent = 'Kaygı ve gerginlik tepkisi artar';
-          } else {
-            stage.classList.add('alfa-mode');
-            btnAlfa.classList.add('active-alfa');
-            btnBeta.classList.remove('active-beta');
-            waveTag.textContent = 'Aktif Frekans: 10 Hz (Alfa / İtminan Hali)';
-            waveTag.style.color = '#84A98C';
-            document.getElementById('metricWave').textContent = 'Alfa (8–12 Hz)';
-            document.getElementById('metricWaveNote').textContent = 'Derin gevşeme, berraklık ve iç huzur';
-            document.getElementById('metricNervous').textContent = 'Parasempatik (Sükûnet)';
-            document.getElementById('metricNervousNote').textContent = 'Bedende biyolojik denge ve dinginlik';
-            document.getElementById('metricCortisol').textContent = 'Düşüş & Güven';
-            document.getElementById('metricCortisolNote').textContent = 'Stres hormonu azalır, güven hissi artar';
-          }
+      function switchMode(mode) {
+        if (mode === 'beta') {
+          stage.classList.remove('alfa-mode');
+          btnBeta.classList.add('active-beta');
+          btnAlfa.classList.remove('active-alfa');
+          waveTag.textContent = 'Aktif Frekans: 22 Hz (Yüksek Beta / Stres)';
+          waveTag.style.color = '#E07A5F';
+          document.getElementById('metricWave').textContent = 'Beta (14–30 Hz)';
+          document.getElementById('metricWaveNote').textContent = 'Hızlı, dağınık ve aşırı uyarılmış zihin';
+          document.getElementById('metricNervous').textContent = 'Sempatik (Alarm)';
+          document.getElementById('metricNervousNote').textContent = 'Tetikte bekleme ve zihinsel yorgunluk';
+          document.getElementById('metricCortisol').textContent = 'Yüksek Eğilim';
+          document.getElementById('metricCortisolNote').textContent = 'Kaygı ve gerginlik tepkisi artar';
+        } else {
+          stage.classList.add('alfa-mode');
+          btnAlfa.classList.add('active-alfa');
+          btnBeta.classList.remove('active-beta');
+          waveTag.textContent = 'Aktif Frekans: 10 Hz (Alfa / İtminan Hali)';
+          waveTag.style.color = '#84A98C';
+          document.getElementById('metricWave').textContent = 'Alfa (8–12 Hz)';
+          document.getElementById('metricWaveNote').textContent = 'Derin gevşeme, berraklık ve iç huzur';
+          document.getElementById('metricNervous').textContent = 'Parasempatik (Sükûnet)';
+          document.getElementById('metricNervousNote').textContent = 'Bedende biyolojik denge ve dinginlik';
+          document.getElementById('metricCortisol').textContent = 'Düşüş & Güven';
+          document.getElementById('metricCortisolNote').textContent = 'Stres hormonu azalır, güven hissi artar';
         }
+      }
 
-        btnBeta.addEventListener('click', function () { switchMode('beta'); });
-        btnAlfa.addEventListener('click', function () { switchMode('alfa'); });
+      btnBeta.addEventListener('click', function () { switchMode('beta'); });
+      btnAlfa.addEventListener('click', function () { switchMode('alfa'); });
 
-        // 2. Kartlardaki "Detaylı İncele" Panelleri
-        var detailButtons = document.querySelectorAll('.detail-toggle');
-        for (var i = 0; i < detailButtons.length; i++) {
-          detailButtons[i].addEventListener('click', function () {
-            var targetId = this.getAttribute('data-target');
-            var panel = document.getElementById(targetId);
-            if (!panel) return;
-            var isOpen = panel.classList.toggle('open');
-            this.textContent = isOpen ? 'Gizle ↑' : 'Detaylı İncele ↓';
-          });
-        }
-      } catch (err) {
-        // Hata oluşsa dahi sayfa yapısının sağlam kalmasını sağla
+      var detailButtons = document.querySelectorAll('.detail-toggle');
+      for (var i = 0; i < detailButtons.length; i++) {
+        detailButtons[i].addEventListener('click', function () {
+          var targetId = this.getAttribute('data-target');
+          var panel = document.getElementById(targetId);
+          if (!panel) return;
+          var isOpen = panel.classList.toggle('open');
+          this.textContent = isOpen ? 'Gizle ↑' : 'Detaylı İncele ↓';
+        });
       }
     })();
   </script>
